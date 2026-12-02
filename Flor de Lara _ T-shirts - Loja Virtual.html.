@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor de Lara | T-shirts — Loja Virtual</title>
+    <meta name="description" content="T-shirts femininas com conforto, caimento perfeito e estilo para todos os dias. Compre online na Flor de Lara | T-shirts e receba pelo WhatsApp.">
+    
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google: Cormorant Garamond (editorial elegante) e Plus Jakarta Sans (clean e legível) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Paleta Oficial: Rosa Claro & Dourado */
+        :root {
+            --bg-main: #FDF6F7;
+            --bg-surface: #FFFFFF;
+            --bg-soft: #F9E6EA;
+            --text-main: #3A272B;
+            --text-muted: #785B62;
+            --gold: #C59B48;
+            --gold-hover: #B08636;
+            --gold-soft: #F6EFE0;
+            --border-color: #F0DCE0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .font-brand {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .bg-brand-main {
+            background-color: var(--bg-main);
+        }
+
+        .bg-brand-surface {
+            background-color: var(--bg-surface);
+        }
+
+        .bg-brand-soft {
+            background-color: var(--bg-soft);
+        }
+
+        .text-brand-main {
+            color: var(--text-main);
+        }
+
+        .text-brand-muted {
+            color: var(--text-muted);
+        }
+
+        .text-brand-gold {
+            color: var(--gold);
+        }
+
+        .bg-brand-gold {
+            background-color: var(--gold);
+            color: #FFFFFF;
+            transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+        }
+
+        .bg-brand-gold:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .bg-brand-gold-soft {
+            background-color: var(--gold-soft);
+            color: var(--gold-hover);
+        }
+
+        .border-brand {
+            border-color: var(--border-color);
+        }
+
+        .border-brand-gold {
+            border-color: var(--gold);
+        }
+
+        /* Animação suave para notificações (Toast) */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-toast {
+            animation: slideUpFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Barra de rolagem delicada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2C6CC;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#F9E6EA] selection:text-[#3A272B]">
+
+    <!-- =====================================================================
+         CABEÇALHO FIXO (Logo + Navegação Rápida + Sacola com Contador)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-brand-surface/95 backdrop-blur-md border-b border-brand">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Identidade Visual da Marca -->
+            <a href="#" class="flex items-baseline gap-2 group">
+                <span class="font-brand text-2xl sm:text-3xl font-bold tracking-tight text-brand-main">Flor de Lara</span>
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold border-l border-brand pl-2">T-shirts</span>
+            </a>
+
+            <!-- Navegação Rápida (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-main">
+                <a href="#vitrine" class="hover:text-[#B08636] transition-colors">Vitrine</a>
+                <a href="#guia-medidas" class="hover:text-[#B08636] transition-colors">Guia de Medidas</a>
+                <a href="#contato" class="hover:text-[#B08636] transition-colors">Contato</a>
+            </nav>
+
+            <!-- Botões de Ação -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://wa.me/5542999269941?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flor%20de%20Lara%20%7C%20T-shirts%20e%20gostaria%20de%20atendimento." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-brand bg-brand-main/60 hover:bg-brand-soft transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-brand-gold"></i>
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- Ícone de Sacola com Contador Dinâmico -->
+                <button onclick="toggleCart(true)" aria-label="Abrir sacola de compras"
+                        class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-brand-gold text-xs sm:text-sm font-semibold shadow-sm cursor-pointer active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>Sacola</span>
+                    <span id="cart-badge" class="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-white text-[#3A272B] leading-none">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         BANNER PRINCIPAL (HERO)
+    ====================================================================== -->
+    <section class="relative overflow-hidden py-10 sm:py-16 lg:py-20 px-4 sm:px-6">
+        <!-- Detalhe decorativo suave ao fundo -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#F9E6EA] opacity-70 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#F6EFE0] opacity-80 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Conteúdo Editorial -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold-soft border border-[#EBDCC0] text-xs font-semibold tracking-wide">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-gold"></i>
+                    <span>Coleção Feminina • Delicadeza & Estilo</span>
+                </div>
+
+                <h1 class="font-brand text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-brand-main">
+                    O básico nada básico com caimento perfeito e toque macio.
+                </h1>
+
+                <p class="text-base sm:text-lg text-brand-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    T-shirts femininas pensadas para valorizar cada detalhe do seu look. Conforto absoluto para a rotina, com a leveza e sofisticação que você merece.
+                </p>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                    <a href="#vitrine" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-brand-gold font-semibold text-sm shadow-md flex items-center justify-center gap-2">
+                        <span>Ver Coleção Completa</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#guia-medidas" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-brand-surface border border-brand font-semibold text-sm flex items-center justify-center gap-2 hover:bg-brand-soft/50 transition-colors">
+                        <i data-lucide="ruler" class="w-4 h-4 text-brand-gold"></i>
+                        <span>Guia de Medidas</span>
+                    </a>
+                </div>
+
+                <!-- Selos de Confiança -->
+                <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-brand-muted">
+                    <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-surface/80 border border-brand rounded-2xl px-3.5 py-2.5">
+                        <i data-lucide="award" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                        <span>100% Algodão Confort</span>
+                    </div>
+                    <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-surface/80 border border-brand rounded-2xl px-3.5 py-2.5">
+                        <i data-lucide="truck" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                        <span>Envio para todo o Brasil</span>
+                    </div>
+                    <div class="flex items-center justify-center lg:justify-start gap-2 bg-brand-surface/80 border border-brand rounded-2xl px-3.5 py-2.5">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                        <span>Atendimento no WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Destaque Visual -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-3xl bg-brand-surface border border-brand p-5 sm:p-7 shadow-sm">
+                    <div class="aspect-square rounded-2xl bg-brand-soft/75 border border-brand flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                        <!-- Ilustração Elegante em SVG da T-shirt Assinatura -->
+                        <svg viewBox="0 0 240 220" class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-xs" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="120" cy="202" rx="68" ry="8" fill="#3A272B" opacity="0.08"/>
+                            <!-- Corpo da T-shirt Branco Pérola com contorno Dourado -->
+                            <path d="M76 34L32 58L48 94L70 84V186C70 190.418 73.5817 194 78 194H162C166.418 194 170 190.418 170 186V84L192 94L208 58L164 34C154 48 138 54 120 54C102 54 86 48 76 34Z" 
+                                  fill="#FFFFFF" stroke="#C59B48" stroke-width="3" stroke-linejoin="round"/>
+                            <!-- Gola redonda delicada -->
+                            <path d="M78 35C89 51 103 58 120 58C137 58 151 51 162 35" stroke="#C59B48" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- Ramo floral minimalista dourado -->
+                            <path d="M120 126V92M120 110C112 106 108 99 110 93C116 95 120 102 120 110ZM120 104C128 100 132 93 130 87C124 89 120 96 120 104Z" 
+                                  stroke="#C59B48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="120" cy="88" r="2.5" fill="#C59B48"/>
+                            <text x="120" y="145" text-anchor="middle" fill="#3A272B" font-family="Cormorant Garamond, serif" font-size="13.5" font-weight="700" letter-spacing="1.8">FLOR DE LARA</text>
+                            <text x="120" y="156" text-anchor="middle" fill="#B08636" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5" font-weight="600" letter-spacing="2">T-SHIRTS</text>
+                        </svg>
+
+                        <span class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand-surface border border-brand text-[11px] font-semibold text-brand-main shadow-2xs">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#C59B48]"></span>
+                            Grade Completa: P ao GG
+                        </span>
+                    </div>
+
+                    <div class="mt-5 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-brand-muted">Best-seller da Loja</p>
+                            <p class="font-bold text-base text-brand-main">T-shirt Floral Dourada</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-brand-muted">Por apenas</p>
+                            <p class="font-bold text-lg text-brand-gold">R$ 69,90</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         VITRINE DE T-SHIRTS (Filtros + 6 Modelos + Tamanhos + Adicionar)
+    ====================================================================== -->
+    <section id="vitrine" class="py-12 sm:py-16 px-4 sm:px-6 border-t border-brand">
+        <div class="max-w-6xl mx-auto">
+            <!-- Cabeçalho da Vitrine + Filtros -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Vitrine Online</span>
+                    <h2 class="font-brand text-3xl sm:text-4xl font-bold mt-1 text-brand-main">Escolha suas T-shirts favoritas</h2>
+                    <p class="text-sm text-brand-muted mt-1">Selecione o tamanho ideal (P, M, G ou GG) e adicione à sacola para enviar seu pedido pelo WhatsApp.</p>
+                </div>
+
+                <!-- Filtros por Categoria -->
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button onclick="filterProducts('todas')" data-cat="todas" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer">
+                        Todas
+                    </button>
+                    <button onclick="filterProducts('basicas')" data-cat="basicas" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer">
+                        Básicas
+                    </button>
+                    <button onclick="filterProducts('estampadas')" data-cat="estampadas" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer">
+                        Estampadas
+                    </button>
+                    <button onclick="filterProducts('oversized')" data-cat="oversized" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer">
+                        Oversized
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Responsivo de Produtos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards renderizados dinamicamente pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEÇÃO DE GUIA DE MEDIDAS (Tabela P, M, G, GG)
+    ====================================================================== -->
+    <section id="guia-medidas" class="py-12 sm:py-16 px-4 sm:px-6 bg-brand-soft/65 border-t border-brand">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-brand-surface rounded-3xl border border-brand p-6 sm:p-10 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Acerte na Escolha</span>
+                        <h2 class="font-brand text-2xl sm:text-3xl font-bold mt-1 text-brand-main">Guia de Medidas (P ao GG)</h2>
+                        <p class="text-xs sm:text-sm text-brand-muted mt-1">Compare com uma t-shirt que você já usa e ama para escolher o caimento ideal.</p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-brand-gold-soft border border-[#EBDCC0] text-xs font-semibold">
+                        <i data-lucide="ruler" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                        <span>Medidas em centímetros (cm)</span>
+                    </div>
+                </div>
+
+                <!-- Tabela Clara e Visual -->
+                <div class="overflow-x-auto mt-6">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-brand text-xs uppercase tracking-wider text-brand-muted bg-brand-main/60">
+                                <th class="py-3.5 px-4 font-bold rounded-tl-xl">Tamanho</th>
+                                <th class="py-3.5 px-4 font-bold">Veste</th>
+                                <th class="py-3.5 px-4 font-bold">Largura (Busto)</th>
+                                <th class="py-3.5 px-4 font-bold rounded-tr-xl">Comprimento</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y border-brand">
+                            <tr class="hover:bg-brand-main/50 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-brand-gold">P</td>
+                                <td class="py-3.5 px-4">36 / 38</td>
+                                <td class="py-3.5 px-4 font-medium">46 cm</td>
+                                <td class="py-3.5 px-4 font-medium">60 cm</td>
+                            </tr>
+                            <tr class="hover:bg-brand-main/50 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-brand-gold">M</td>
+                                <td class="py-3.5 px-4">40</td>
+                                <td class="py-3.5 px-4 font-medium">49 cm</td>
+                                <td class="py-3.5 px-4 font-medium">62 cm</td>
+                            </tr>
+                            <tr class="hover:bg-brand-main/50 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-brand-gold">G</td>
+                                <td class="py-3.5 px-4">42</td>
+                                <td class="py-3.5 px-4 font-medium">52 cm</td>
+                                <td class="py-3.5 px-4 font-medium">64 cm</td>
+                            </tr>
+                            <tr class="hover:bg-brand-main/50 transition-colors">
+                                <td class="py-3.5 px-4 font-bold text-brand-gold">GG</td>
+                                <td class="py-3.5 px-4">44 / 46</td>
+                                <td class="py-3.5 px-4 font-medium">55 cm</td>
+                                <td class="py-3.5 px-4 font-medium">66 cm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-5 p-4 rounded-2xl bg-brand-main border border-brand flex items-start gap-3 text-xs text-brand-muted">
+                    <i data-lucide="info" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+                    <p>
+                        <strong>Dica de estilo:</strong> As medidas referem-se à peça fora do corpo (frente). Nos modelos <strong>Oversized</strong>, a modelagem possui ombros levemente deslocados e corte mais soltinho e alongado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         RODAPÉ ELEGANTE (Contato + Instagram @useflordelara)
+    ====================================================================== -->
+    <footer id="contato" class="bg-brand-surface border-t border-brand py-12 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div class="space-y-2">
+                <div class="flex items-baseline justify-center md:justify-start gap-2">
+                    <span class="font-brand text-2xl sm:text-3xl font-bold text-brand-main">Flor de Lara</span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold border-l border-brand pl-2">T-shirts</span>
+                </div>
+                <p class="text-sm text-brand-muted max-w-md">
+                    T-shirts femininas escolhidas com carinho para unir conforto, caimento perfeito e delicadeza em cada look.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                <a href="https://wa.me/5542999269941?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flor%20de%20Lara%20%7C%20T-shirts." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-5 py-3 rounded-full bg-brand-gold text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-xs">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>WhatsApp: (42) 99926-9941</span>
+                </a>
+                <a href="https://instagram.com/useflordelara" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-5 py-3 rounded-full bg-brand-main border border-brand text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 hover:bg-brand-soft transition-colors">
+                    <i data-lucide="instagram" class="w-4 h-4 text-brand-gold"></i>
+                    <span>@useflordelara</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-brand flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-muted">
+            <p>© <span id="current-year"></span> Flor de Lara | T-shirts. Todos os direitos reservados.</p>
+            <p>Enviamos para todo o Brasil • Pagamento via Pix ou Cartão</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         BOTÃO FLUTUANTE DISCRETO DO WHATSAPP ((42) 99926-9941)
+    ====================================================================== -->
+    <a href="https://wa.me/5542999269941?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flor%20de%20Lara%20%7C%20T-shirts%20e%20preciso%20de%20ajuda."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp (42) 99926-9941"
+       class="fixed bottom-5 right-5 z-30 flex items-center gap-2 px-4 py-3 rounded-full bg-brand-surface border border-brand-gold shadow-lg hover:shadow-xl transition-all group">
+        <span class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </span>
+        <span class="hidden sm:inline text-xs font-semibold text-brand-main pr-1">Dúvidas? Chame aqui</span>
+    </a>
+
+    <!-- =====================================================================
+         GAVETA LATERAL DA SACOLA DE COMPRAS (DRAWER)
+    ====================================================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-[#3A272B]/35 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-surface z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-brand">
+        <!-- Cabeçalho da Sacola -->
+        <div class="px-6 py-5 border-b border-brand bg-brand-main/60 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-gold"></i>
+                <h3 class="font-brand text-2xl font-bold text-brand-main">Sua Sacola</h3>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Fechar sacola" class="p-2 rounded-full bg-brand-surface border border-brand hover:bg-brand-soft transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Produtos na Sacola -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Itens renderizados via JS -->
+        </div>
+
+        <!-- Rodapé da Sacola com Dados da Cliente e Envio para WhatsApp -->
+        <div id="cart-footer" class="border-t border-brand p-6 bg-brand-main space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label for="customer-name" class="block text-[11px] font-semibold text-brand-muted mb-1">Seu Nome</label>
+                    <input type="text" id="customer-name" placeholder="Ex: Maria Clara" 
+                           class="w-full px-3 py-2 rounded-xl bg-brand-surface border border-brand text-xs focus:outline-none focus:border-[#C59B48]">
+                </div>
+                <div>
+                    <label for="customer-city" class="block text-[11px] font-semibold text-brand-muted mb-1">Cidade / Bairro</label>
+                    <input type="text" id="customer-city" placeholder="Ex: Curitiba / PR" 
+                           class="w-full px-3 py-2 rounded-xl bg-brand-surface border border-brand text-xs focus:outline-none focus:border-[#C59B48]">
+                </div>
+            </div>
+
+            <!-- Subtotal -->
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-sm font-medium text-brand-muted">Subtotal do Pedido:</span>
+                <span id="cart-total" class="text-xl font-bold text-brand-gold">R$ 0,00</span>
+            </div>
+
+            <!-- Botão Finalizar Pedido no WhatsApp -->
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-6 rounded-full bg-brand-gold font-bold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Finalizar Pedido no WhatsApp</span>
+            </button>
+            <p class="text-[11px] text-center text-brand-muted leading-relaxed">
+                Ao clicar, seu pedido será enviado prontinho para o WhatsApp <strong>(42) 99926-9941</strong> para combinarmos entrega e pagamento.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Notificação Flutuante (Toast) -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: CATÁLOGO, SACOLA E INTEGRAÇÃO WHATSAPP
+    ====================================================================== -->
+    <script>
+        // Dados principais da loja
+        const STORE_CONFIG = {
+            name: "Flor de Lara | T-shirts",
+            whatsappNumber: "5542999269941",
+            instagram: "@useflordelara"
+        };
+
+        // Catálogo com 6 modelos femininos bem estruturados
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "T-shirt Floral Dourada Off-White",
+                category: "estampadas",
+                price: 69.90,
+                badge: "Mais Vendida",
+                shirtColor: "#FFFFFF",
+                accentStroke: "#C59B48",
+                printType: "floral",
+                printText: "BLOOM",
+                printSub: "FLOR DE LARA",
+                description: "Malha 100% algodão fio 30.1 penteado com toque macio e estampa delicada em tom dourado.",
+                sizes: ["P", "M", "G", "GG"]
+            },
+            {
+                id: 2,
+                name: "T-shirt Básica Essencial Rosé",
+                category: "basicas",
+                price: 59.90,
+                badge: "Coringa",
+                shirtColor: "#F6DCE1",
+                accentStroke: "#D9B3BC",
+                printType: "plain",
+                printText: "",
+                printSub: "",
+                description: "Rosa claro suave que ilumina o visual. Gola ribana reforçada e caimento impecável no corpo.",
+                sizes: ["P", "M", "G", "GG"]
+            },
+            {
+                id: 3,
+                name: "T-shirt Oversized Creme Minimal",
+                category: "oversized",
+                price: 74.90,
+                badge: "Novidade",
+                shirtColor: "#FAF3E8",
+                accentStroke: "#DFD1BC",
+                printType: "typo",
+                printText: "L'AMOUR",
+                printSub: "COLLECTION",
+                description: "Modelagem ampla e moderna, manga alongada e tecido encorpado que não fica transparente.",
+                sizes: ["P", "M", "G", "GG"]
+            },
+            {
+                id: 4,
+                name: "T-shirt Estampa Delicate Heart",
+                category: "estampadas",
+                price: 69.90,
+                badge: "",
+                shirtColor: "#FDF6F7",
+                accentStroke: "#E4C8CE",
+                printType: "heart",
+                printText: "GRACE",
+                printSub: "EVERY DAY",
+                description: "Algodão confort com detalhe minimalista no busto. Combina perfeitamente com jeans ou alfaiataria.",
+                sizes: ["P", "M", "G", "GG"]
+            },
+            {
+                id: 5,
+                name: "T-shirt Básica Preta Clássica",
+                category: "basicas",
+                price: 59.90,
+                badge: "Indispensável",
+                shirtColor: "#2C2224",
+                accentStroke: "#4A3A3D",
+                printType: "plain",
+                printText: "",
+                printSub: "",
+                description: "Preto intenso de alta durabilidade que não desbota e não dá bolinha. Peça-chave do guarda-roupa.",
+                sizes: ["P", "M", "G", "GG"]
+            },
+            {
+                id: 6,
+                name: "T-shirt Oversized Rosé Vintage",
+                category: "oversized",
+                price: 74.90,
+                badge: "Tendência",
+                shirtColor: "#EED2D8",
+                accentStroke: "#D4B0B8",
+                printType: "typo",
+                printText: "1998",
+                printSub: "STUDIO EDITION",
+                description: "Corte despojado super confortável com estampa retrô discreta e acabamento premium.",
+                sizes: ["P", "M", "G", "GG"]
+            }
+        ];
+
+        // Estado da aplicação
+        let currentCategory = "todas";
+        let selectedSizes = {};
+        let cart = [];
+
+        // Define tamanho M como seleção inicial em cada produto
+        PRODUCTS.forEach(p => {
+            selectedSizes[p.id] = "M";
+        });
+
+        // Formata valores para R$
+        function formatCurrency(value) {
+            return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // Filtra os produtos por categoria
+        function filterProducts(category) {
+            currentCategory = category;
+
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const isSelected = btn.getAttribute("data-cat") === category;
+                if (isSelected) {
+                    btn.classList.add("bg-brand-gold", "border-brand-gold", "shadow-xs");
+                    btn.classList.remove("bg-brand-surface", "border-brand", "text-brand-main");
+                } else {
+                    btn.classList.remove("bg-brand-gold", "border-brand-gold", "shadow-xs");
+                    btn.classList.add("bg-brand-surface", "border-brand", "text-brand-main");
+                }
+            });
+
+            renderProducts();
+        }
+
+        // Atualiza tamanho selecionado no card
+        function selectProductSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        // Renderiza ilustração SVG sofisticada da t-shirt
+        function renderShirtSVG(product) {
+            const isDark = product.shirtColor === "#2C2224";
+            const inkColor = isDark ? "#F9E6EA" : (product.printType === "floral" ? "#B08636" : "#3A272B");
+            const isOversized = product.category === "oversized";
+
+            return `
+                <svg viewBox="0 0 220 200" class="w-40 h-40 sm:w-44 sm:h-44 transition-transform duration-300 group-hover:scale-105 drop-shadow-xs" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="110" cy="186" rx="60" ry="6" fill="#3A272B" opacity="0.08"/>
+                    ${isOversized ? `
+                        <path d="M72 30L22 58L42 98L64 86V174C64 177.314 66.6863 180 70 180H150C153.314 180 156 177.314 156 174V86L178 98L198 58L148 30C139 42 125 47 110 47C95 47 81 42 72 30Z"
+                              fill="${product.shirtColor}" stroke="${product.accentStroke}" stroke-width="2.5" stroke-linejoin="round"/>
+                    ` : `
+                        <path d="M74 32L34 54L48 86L68 78V172C68 175.314 70.6863 178 74 178H146C149.314 178 152 175.314 152 172V78L172 86L186 54L146 32C137 44 124 49 110 49C96 49 83 44 74 32Z"
+                              fill="${product.shirtColor}" stroke="${product.accentStroke}" stroke-width="2.5" stroke-linejoin="round"/>
+                    `}
+                    <!-- Gola -->
+                    <path d="M76 33C85 46 97 52 110 52C123 52 135 46 144 33" stroke="${product.accentStroke}" stroke-width="2" stroke-linecap="round"/>
+
+                    ${product.printType === "floral" ? `
+                        <path d="M110 86V68M110 78C105 75 102 71 104 67C108 68 110 73 110 78ZM110 74C115 71 118 67 116 63C112 64 110 69 110 74Z" stroke="${inkColor}" stroke-width="1.6" stroke-linecap="round"/>
+                        <text x="110" y="102" text-anchor="middle" fill="${inkColor}" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" letter-spacing="2">${product.printText}</text>
+                        <text x="110" y="113" text-anchor="middle" fill="${inkColor}" opacity="0.8" font-family="Plus Jakarta Sans, sans-serif" font-size="6" font-weight="600" letter-spacing="1.8">${product.printSub}</text>
+                    ` : product.printType === "heart" ? `
+                        <path d="M110 79C110 79 102 73.5 102 68.5C102 66 104 64 106.5 64C108.2 64 109.5 65 110 66.2C110.5 65 111.8 64 113.5 64C116 64 118 66 118 68.5C118 73.5 110 79 110 79Z" stroke="#C59B48" stroke-width="1.6"/>
+                        <text x="110" y="96" text-anchor="middle" fill="${inkColor}" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" letter-spacing="2">${product.printText}</text>
+                        <text x="110" y="107" text-anchor="middle" fill="#B08636" font-family="Plus Jakarta Sans, sans-serif" font-size="6" font-weight="600" letter-spacing="1.8">${product.printSub}</text>
+                    ` : product.printType === "typo" ? `
+                        <text x="110" y="94" text-anchor="middle" fill="${inkColor}" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" letter-spacing="2.2">${product.printText}</text>
+                        <text x="110" y="106" text-anchor="middle" fill="#B08636" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="600" letter-spacing="1.8">${product.printSub}</text>
+                    ` : `
+                        <!-- Detalhe minimalista da etiqueta dourada na barra -->
+                        <rect x="131" y="160" width="11" height="5" rx="1.5" fill="#C59B48" opacity="0.75"/>
+                    `}
+                </svg>
+            `;
+        }
+
+        // Renderiza os cards na vitrine
+        function renderProducts() {
+            const grid = document.getElementById("products-grid");
+            const filtered = currentCategory === "todas"
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map(product => {
+                const activeSize = selectedSizes[product.id];
+
+                return `
+                    <article class="group bg-brand-surface rounded-3xl border border-brand overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-all">
+                        <div>
+                            <!-- Área Visual -->
+                            <div class="relative aspect-[4/3] bg-brand-soft/60 flex items-center justify-center p-6 overflow-hidden border-b border-brand/60">
+                                ${product.badge ? `
+                                    <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-brand-gold-soft border border-[#EBDCC0] text-[11px] font-bold tracking-wide">
+                                        ${product.badge}
+                                    </span>
+                                ` : ""}
+                                ${renderShirtSVG(product)}
+                            </div>
+
+                            <!-- Título e Descrição do Tecido -->
+                            <div class="p-5 sm:p-6 space-y-2">
+                                <h3 class="font-bold text-base sm:text-lg leading-snug text-brand-main">${product.name}</h3>
+                                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                                    ${product.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Preço + Seletor de Tamanho + Botão Adicionar -->
+                        <div class="px-5 sm:px-6 pb-6 pt-2 space-y-4">
+                            <div class="flex items-center justify-between pt-3 border-t border-brand">
+                                <div>
+                                    <span class="block text-[11px] text-brand-muted">Valor</span>
+                                    <span class="text-lg sm:text-xl font-bold text-brand-gold">${formatCurrency(product.price)}</span>
+                                </div>
+
+                                <!-- Tamanhos P, M, G, GG -->
+                                <div class="flex items-center gap-1.5" role="group" aria-label="Selecionar tamanho">
+                                    ${product.sizes.map(size => `
+                                        <button onclick="selectProductSize(${product.id}, '${size}')"
+                                                class="w-8 h-8 rounded-lg text-xs font-bold border transition-all cursor-pointer ${activeSize === size ? 'bg-brand-gold border-brand-gold shadow-xs' : 'bg-brand-main border-brand text-brand-main hover:bg-brand-soft'}">
+                                            ${size}
+                                        </button>
+                                    `).join("")}
+                                </div>
+                            </div>
+
+                            <button onclick="addToCart(${product.id})"
+                                    class="w-full py-3 px-4 rounded-full bg-brand-gold font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] shadow-xs">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>Adicionar à Sacola (Tam. ${activeSize})</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // Adiciona produto à Sacola
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: size,
+                    qty: 1,
+                    shirtColor: product.shirtColor
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (${size}) adicionada!`);
+        }
+
+        // Ajusta quantidade na Sacola
+        function updateItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Remove item da Sacola
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Atualiza interface da Sacola e contador do cabeçalho
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const container = document.getElementById("cart-items-container");
+            const totalEl = document.getElementById("cart-total");
+            const footer = document.getElementById("cart-footer");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalValue = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalEl.textContent = formatCurrency(totalValue);
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-brand-soft flex items-center justify-center border border-brand">
+                            <i data-lucide="shopping-bag" class="w-7 h-7 text-brand-gold"></i>
+                        </div>
+                        <p class="font-bold text-base text-brand-main">Sua sacola está vazia</p>
+                        <p class="text-xs text-brand-muted max-w-xs leading-relaxed">
+                            Escolha suas t-shirts favoritas na vitrine e adicione aqui para enviar seu pedido pelo WhatsApp.
+                        </p>
+                        <button onclick="toggleCart(false)" class="mt-2 px-5 py-2.5 rounded-full bg-brand-gold text-xs font-semibold cursor-pointer">
+                            Explorar Vitrine
+                        </button>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove("hidden");
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="bg-brand-main rounded-2xl p-4 border border-brand flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-brand-surface border border-brand flex items-center justify-center shrink-0">
+                                <span class="w-6 h-6 rounded-full border border-[#D4B0B8]" style="background-color: ${item.shirtColor}"></span>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-xs sm:text-sm truncate text-brand-main">${item.name}</p>
+                                <p class="text-xs text-brand-muted mt-0.5">
+                                    Tam: <strong class="text-brand-gold">${item.size}</strong> • ${formatCurrency(item.price)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="flex items-center bg-brand-surface rounded-full border border-brand px-1.5 py-0.5">
+                                <button onclick="updateItemQty(${idx}, -1)" aria-label="Diminuir quantidade" class="w-6 h-6 flex items-center justify-center text-xs font-bold cursor-pointer">-</button>
+                                <span class="px-2 text-xs font-bold">${item.qty}</span>
+                                <button onclick="updateItemQty(${idx}, 1)" aria-label="Aumentar quantidade" class="w-6 h-6 flex items-center justify-center text-xs font-bold cursor-pointer">+</button>
+                            </div>
+                            <button onclick="removeCartItem(${idx})" aria-label="Remover item" class="p-1.5 text-brand-muted hover:text-red-500 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            lucide.createIcons();
+        }
+
+        // Abre ou fecha a gaveta da Sacola
+        function toggleCart(open) {
+            const overlay = document.getElementById("cart-overlay");
+            const drawer = document.getElementById("cart-drawer");
+
+            if (open) {
+                overlay.classList.remove("hidden");
+                requestAnimationFrame(() => {
+                    drawer.classList.remove("translate-x-full");
+                });
+            } else {
+                drawer.classList.add("translate-x-full");
+                setTimeout(() => {
+                    overlay.classList.add("hidden");
+                }, 280);
+            }
+        }
+
+        // Notificação visual discreta
+        function showToast(message) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = "animate-toast px-4 py-3 rounded-full bg-brand-gold text-xs font-semibold shadow-lg flex items-center gap-2 whitespace-nowrap";
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>${message}</span>`;
+
+            container.innerHTML = "";
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2500);
+        }
+
+        // Monta a mensagem formatada e redireciona para https://wa.me/5542999269941
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            const customerName = document.getElementById("customer-name").value.trim();
+            const customerCity = document.getElementById("customer-city").value.trim();
+
+            let message = `Olá! Vim pelo site da *${STORE_CONFIG.name}* e gostaria de fazer o seguinte pedido:\n\n`;
+
+            if (customerName) message += `*Cliente:* ${customerName}\n`;
+            if (customerCity) message += `*Cidade/Bairro:* ${customerCity}\n`;
+            if (customerName || customerCity) message += `\n`;
+
+            message += `*Itens escolhidos:*\n`;
+            cart.forEach((item, index) => {
+                const subtotal = formatCurrency(item.price * item.qty);
+                message += `${index + 1}. ${item.qty}x ${item.name} — *Tam: ${item.size}* (${subtotal})\n`;
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            message += `\n*Subtotal estimado:* ${formatCurrency(total)}\n\n`;
+            message += `Pode me confirmar a disponibilidade e as opções de entrega/pagamento?`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // Inicialização
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+            filterProducts("todas");
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
